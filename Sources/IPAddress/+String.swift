@@ -17,9 +17,11 @@ extension String {
             fatalError("Unreachable code path")
         }
 
+        #if !os(watchOS)
         if #available(swiftEndpointApplePlatforms 26, *) {
             return try body(self.utf8Span.span)
         }
+        #endif
 
         do {
             return try self.withUTF8 {
@@ -99,9 +101,11 @@ extension Substring {
             fatalError("Unreachable code path")
         }
 
+        #if !os(watchOS)
         if #available(swiftEndpointApplePlatforms 26, *) {
             return try body(self.utf8Span.span)
         }
+        #endif
 
         do {
             return try self.withUTF8 {
